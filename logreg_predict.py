@@ -16,6 +16,8 @@ def main():
 
         scaler = StandardScaler()
         scaler.load('scaler.npz')
+        # Missing grades: impute with the training mean of each feature
+        X_test = np.where(np.isnan(X_test), scaler.mean, X_test)
         X_test = scaler.transform(X_test)
 
         model = LogisticRegression()

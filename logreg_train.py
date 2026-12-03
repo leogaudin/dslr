@@ -30,7 +30,7 @@ def main():
         model.save('model.safetensors')
         scaler.save('scaler.npz')
 
-        score = model.score(scaler.fit_transform(X_test), Y_test)
+        score = model.score(scaler.transform(X_test), Y_test)
         print(f'Accuracy: {score:.2f}%')
 
     except BaseException as e:
